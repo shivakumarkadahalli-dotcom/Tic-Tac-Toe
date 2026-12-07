@@ -3,34 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic-Tac-Toe</title>
+    <meta name="theme-color" content="#f4f6fb">
+    <meta name="description" content="A colorful, polished take on the classic Tic-Tac-Toe game. Play a quick match and see who wins.">
+    <title>Tic-Tac-Toe — Three in a row</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="msgr hide">
-        <p id="msg">Winner</p>
-        <button id="new">New Game</button>
-    </div>
-    <main>
-        <h1>Tic-Tac-Toe</h1>
-        <div class="container">
-            <div class="game">
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            
-        </div>
-        </div>
-        <button id="reset">Reset</button>
-        
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Three in a row home">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span>play<span class="brand-accent">grid</span></span>
+            </a>
+            <span class="topbar-note"><span class="online-dot" aria-hidden="true"></span> READY TO PLAY</span>
+        </header>
+
+        <section class="game-layout" aria-labelledby="game-title">
+            <div class="intro">
+                <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> THE CLASSIC, REIMAGINED</p>
+                <h1 id="game-title">Three in<br><span>a row.</span></h1>
+                <p class="intro-copy">A little strategy goes a long way. Take turns, find your line, and claim the win.</p>
+                <div class="player-legend" aria-label="Player colors">
+                    <span><i class="legend-dot player-o" aria-hidden="true"></i> Player O</span>
+                    <span><i class="legend-dot player-x" aria-hidden="true"></i> Player X</span>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-card-top">
+                    <div>
+                        <p class="round-label">YOUR MATCH</p>
+                        <h2 class="match-title">Tic-Tac-Toe</h2>
+                    </div>
+                    <span class="round-badge">2 PLAYERS</span>
+                </div>
+
+                <div class="turn-indicator" aria-live="polite" aria-atomic="true">
+                    <span class="turn-symbol" id="turn-symbol" aria-hidden="true">O</span>
+                    <span id="turn-text">Player O&apos;s turn</span>
+                    <span class="turn-pulse" aria-hidden="true"></span>
+                </div>
+
+                <div class="container">
+                    <div class="game" role="group" aria-label="Tic-Tac-Toe board">
+                        <button class="box" aria-label="Cell 1, empty"></button>
+                        <button class="box" aria-label="Cell 2, empty"></button>
+                        <button class="box" aria-label="Cell 3, empty"></button>
+                        <button class="box" aria-label="Cell 4, empty"></button>
+                        <button class="box" aria-label="Cell 5, empty"></button>
+                        <button class="box" aria-label="Cell 6, empty"></button>
+                        <button class="box" aria-label="Cell 7, empty"></button>
+                        <button class="box" aria-label="Cell 8, empty"></button>
+                        <button class="box" aria-label="Cell 9, empty"></button>
+                    </div>
+                </div>
+
+                <div class="game-footer">
+                    <span class="footer-hint"><span class="hint-key">TIP</span> First to line up three wins</span>
+                    <button id="reset" class="reset-button" type="button"><span aria-hidden="true">↻</span> Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="page-footer"><span>GOOD GAMES, GOOD COMPANY.</span><span>NO SETUP. JUST PLAY.</span></footer>
     </main>
-    
+
+    <div class="msgr hide" role="dialog" aria-modal="true" aria-labelledby="msg" aria-describedby="result-copy">
+        <div class="result-card">
+            <span class="result-sparkle" aria-hidden="true">✳</span>
+            <p class="round-label">MATCH COMPLETE</p>
+            <h2 id="msg">Player O wins!</h2>
+            <p id="result-copy" class="result-copy">Nicely played. Ready for a rematch?</p>
+            <button id="new" type="button">Play again <span aria-hidden="true">→</span></button>
+        </div>
+    </div>
+
     <script src="first.js"></script>
 </body>
 </html>
